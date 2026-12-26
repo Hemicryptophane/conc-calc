@@ -377,12 +377,6 @@
     { name: 'Na2B12Br12', mw: 1134.55, note: '無水物', nB: 12 },
     { name: 'Cs2B12Br12', mw: 1354.4, note: '無水物', nB: 12 },
     { name: 'Na2B12H12', mw: 187.8, note: '無水物、B 12原子', nB: 12 },
-    { name: 'AgNO3', mw: 169.87, note: '遮光' },
-    { name: 'γ-CD', mw: 1297.1, note: '無水物、市販品は含水に注意' },
-    { name: 'ブレオマイシン硫酸塩', mw: 1512.6, note: 'A2硫酸塩基準の慣用値' },
-    { name: 'BSA', mw: 66430, note: 'A280で実濃度を確認' },
-    { name: 'EYPC', mw: 775, note: 'Stewart法で使用した値' },
-    { name: 'TMEDA塩酸塩', mw: 189.124, note: '' },
   ];
 
   const STEWART_DEFAULT = { slope: 3.6882093e-3, intercept: 1.6629921e-2, range: [0, 62.5] };

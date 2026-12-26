@@ -57,7 +57,7 @@
   function reagentField(mwLabel = '分子量', opt = {}) {
     const id = 'f' + (++uid);
     const sel = h('select', { id, class: 'reagent' });
-    const mw = field(mwLabel, { fixedUnit: 'g/mol', placeholder: '例: 1297.1', hint: '水和物は試薬ラベル・CoA の値に書き換えてください', optional: opt.optional });
+    const mw = field(mwLabel, { fixedUnit: 'g/mol', placeholder: '例: 1134.55', hint: '水和物は試薬ラベル・CoA の値に書き換えてください', optional: opt.optional });
     const note = h('div', { class: 'hint note' });
     function fill() {
       const cur = sel.value;
@@ -79,6 +79,7 @@
       const i = reagents().findIndex((r) => r.name === opt.defaultName);
       if (i >= 0) { sel.value = String(i); mw.input.value = reagents()[i].mw; note.textContent = reagents()[i].note || ''; }
     }
+    if (opt.defaultMw != null && !mw.input.value) mw.input.value = opt.defaultMw;
     return { row, mw, sel, get name() { const r = reagents()[Number(sel.value)]; return sel.value !== '' && r ? r.name : ''; } };
   }
 
@@ -364,7 +365,7 @@
       h('table', { class: 'std-table' }, h('thead', null, h('tr', null, h('th', { text: '濃度 µg/mL' }), h('th', { text: 'A488' }))), stdRows),
       h('button', { type: 'button', class: 'add', text: '＋ 点を追加', onclick: () => addStd() }), fitBtn, fitMsg);
 
-    const rg = reagentField('脂質の分子量', { defaultName: 'EYPC' });
+    const rg = reagentField('脂質の分子量', { defaultName: 'EYPC', defaultMw: 775 });
     const vc = field('クロロホルム量', { fixedUnit: 'mL', value: 2 });
 
     // 試料（複数）
