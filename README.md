@@ -34,8 +34,8 @@
 
 同じ画面と計算を Mac アプリ（BoronCalc.app）としても使えます。オフラインで動きます。
 
-- ダウンロード: [Releases](https://github.com/Hemicryptophane/conc-calc/releases/latest) の `BoronCalc-mac.zip`（Apple Silicon / Intel 両対応、macOS 11 以降）
+- ダウンロード: [Actions の mac-app](https://github.com/Hemicryptophane/conc-calc/actions/workflows/mac.yml) で最新の成功した実行を開き、下の Artifacts から `BoronCalc-mac` を取得（GitHub へのログインが必要。Apple Silicon / Intel 両対応、macOS 11 以降）。展開すると `BoronCalc-mac.zip` があるので、もう一度展開
 - 初回は「開発元を確認できない」と出るので、Finder でアプリを右クリック →「開く」。macOS 15 以降は「システム設定 → プライバシーとセキュリティ」の「このまま開く」
 - 自分でビルドする場合: `./mac/build.sh`（Xcode のコマンドラインツールが必要）→ `dist/BoronCalc.app`
 
-Mac アプリは Web 版の `index.html` / `calc.js` / `app.js` をそのまま同梱しているので、計算の修正は両方に反映されます（新しいタグ `v*` を付けると Release が更新されます）。
+Mac アプリは Web 版の `index.html` / `calc.js` / `app.js` をそのまま同梱しているので、計算の修正は両方に反映されます（main に変更を送るたびに自動でビルドされます。タグ `v*` を付けると Release にも添付されます）。
