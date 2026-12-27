@@ -1,0 +1,26 @@
+name: mac-app
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build BoronCalc.app
+        run: ./mac/build.sh
+      - name: Zip
+        run: cd dist && ditto -c -k --keepParent BoronCalc.app BoronCalc-mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BoronCalc-mac
+          path: dist/BoronCalc-mac.zip
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/BoronCalc-mac.zip

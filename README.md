@@ -29,3 +29,13 @@
 - `tests/calc.test.js` 検算テスト（過去の計算例と Stewart_calibration.xlsx の検量線を再現）
 
 テストの実行: `node --test`
+
+## Mac アプリ
+
+同じ画面と計算を Mac アプリ（BoronCalc.app）としても使えます。オフラインで動きます。
+
+- ダウンロード: [Releases](https://github.com/Hemicryptophane/conc-calc/releases/latest) の `BoronCalc-mac.zip`（Apple Silicon / Intel 両対応、macOS 11 以降）
+- 初回は「開発元を確認できない」と出るので、Finder でアプリを右クリック →「開く」。macOS 15 以降は「システム設定 → プライバシーとセキュリティ」の「このまま開く」
+- 自分でビルドする場合: `./mac/build.sh`（Xcode のコマンドラインツールが必要）→ `dist/BoronCalc.app`
+
+Mac アプリは Web 版の `index.html` / `calc.js` / `app.js` をそのまま同梱しているので、計算の修正は両方に反映されます（新しいタグ `v*` を付けると Release が更新されます）。
